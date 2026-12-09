@@ -619,7 +619,7 @@ export const projects: Project[] = [
     description: 'Open-source skill that helps AI coding agents choose, configure and troubleshoot AWS storage.',
     longDescription: `The aws-storage skill is part of the Agent Toolkit for AWS, an open-source library of skills that help AI coding agents such as Claude Code, Codex, Cursor and Kiro build on AWS. It gives an agent what it needs to select, compare and troubleshoot AWS object, file and block storage, including Amazon S3, EFS, FSx and EBS, and to answer cost, performance, configuration and security questions.`,
     context: 'Amazon Web Services, S3 & Data Analytics, Summer 2026',
-    technologies: ['Agent Skills', 'Claude Code', 'Kiro', 'Promptfoo', 'Python'],
+    technologies: ['Python', 'MLflow', 'Promptfoo', 'Claude Code', 'Kiro'],
     category: 'ai',
     githubUrl: 'https://github.com/aws/agent-toolkit-for-aws',
     links: [
@@ -631,8 +631,8 @@ export const projects: Project[] = [
     order: 3,
     contributions: [
       "The aws-storage skill and its 12 reference guides, and the change that bundled it into the toolkit's aws-core plugin (merged August 2026).",
-      'Evaluations comparing agent answers with and without the skill on storage questions drawn from real customer requests, graded by an LLM judge against expert-validated criteria.'
-      // TODO(only if confirmed): 'A trace visualization tool for studying how AI coding agents use the skills library.'
+      'The contribution process and internal benchmarks used to approve new AWS MCP skills, with eval tasks for storage and data analytics use cases that compare agent answers with and without a skill.',
+      "A trace visualization tool for studying how customers' AI coding agents use the skills library."
     ],
     features: [
       'Open-source agent skill',
