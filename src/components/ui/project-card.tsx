@@ -11,20 +11,12 @@ interface ProjectCardProps {
   style?: React.CSSProperties;
 }
 
-const categoryLabels: Record<Project['category'], string> = {
-  web: 'Web',
-  mobile: 'Mobile',
-  ai: 'AI/ML',
-  data: 'Data',
-  other: 'Other',
-};
-
 export default function ProjectCard({ project, anchor = false, className = '', style }: ProjectCardProps) {
   return (
     <Link
       id={anchor ? project.slug : undefined}
       href={`/projects/${project.slug}`}
-      className={`project-card cursor-pointer hover:scale-[1.02] transition-transform block ${className}`}
+      className={`project-card ${className}`}
       style={style}
     >
       <div className="project-image">
@@ -47,14 +39,11 @@ export default function ProjectCard({ project, anchor = false, className = '', s
             {project.title}
           </span>
         )}
-        <div className="project-badges">
-          {project.featured && <div className="project-featured">Featured</div>}
-          {project.status === 'in-progress' && (
+        {project.status === 'in-progress' && (
+          <div className="project-badges">
             <div className="project-in-progress">In Progress</div>
-          )}
-          <div className="project-category">{categoryLabels[project.category]}</div>
-          {project.teamProject && <div className="project-team">Team course project</div>}
-        </div>
+          </div>
+        )}
       </div>
 
       <div className="project-content">

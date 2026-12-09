@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="footer-content">
         <div className="footer-section fade-in">
           <h3>Alex Wurm</h3>
-          <p>Stanford MBA student interested in technology, health, and building artificial intelligence solutions.</p>
+          <p>Stanford GSB MBA candidate building and evaluating AI agents, and the simulations to test them.</p>
         </div>
         
         <div className="footer-section fade-in delay-1">

@@ -26,9 +26,9 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <Link href="/projects" className="project-detail-link-item" style={{ display: 'inline-flex', marginBottom: '1rem' }}>
+            <Link href={`/projects#${project.slug}`} className="project-detail-link-item" style={{ display: 'inline-flex', marginBottom: '1rem' }}>
               <ArrowLeft className="project-detail-link-icon" />
-              <span>Back to Projects</span>
+              <span>All projects</span>
             </Link>
 
             {project.status === 'in-progress' && (
@@ -49,11 +49,6 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
                 )}
                 {project.context && (
                   <p className="project-detail-context">{project.context}</p>
-                )}
-                {project.teamProject && (
-                  <div className="project-detail-tags">
-                    <span className="project-team">Team course project</span>
-                  </div>
                 )}
               </div>
             </div>

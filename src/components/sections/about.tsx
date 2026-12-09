@@ -18,7 +18,9 @@ export default function AboutSection() {
             {/* Who I Am */}
             <div className="about-intro slide-in-left delay-2">
               <h3>{siteConfig.sections.about.headings.whoIAm}</h3>
-              <p>{aboutData.description}</p>
+              {aboutData.description.split('\n').map((paragraph) => (
+                <p key={paragraph.slice(0, 24)}>{paragraph.trim()}</p>
+              ))}
             </div>
             
             {/* Areas of Interest */}

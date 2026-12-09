@@ -13,9 +13,9 @@ export default function HomePage() {
       <JsonLd data={personSchema()} />
       <HeroSection />
       <AboutSection />
+      <ProjectsSection />
       <ExperienceSection />
       <SkillsSection />
-      <ProjectsSection />
       <ContactSection />
     </>
   );

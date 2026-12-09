@@ -1,4 +1,4 @@
-import { aboutData, experiences, heroData, projects, siteConfig } from '@/data';
+import { aboutData, experiences, heroData, projects, research, siteConfig } from '@/data';
 import type { Project } from '@/types';
 import { projectDateLabel, sortProjects } from '@/lib/utils';
 
@@ -28,7 +28,6 @@ export function projectSummary(project: Project) {
     summary: project.description,
     context: project.context ?? null,
     term: projectDateLabel(project, 'long'),
-    teamProject: Boolean(project.teamProject),
     url: projectUrl(project),
   };
 }
@@ -36,7 +35,6 @@ export function projectSummary(project: Project) {
 export function projectMarkdown(project: Project): string {
   const lines: string[] = [`## ${project.title}`, ''];
   if (project.context) lines.push(`*${project.context}*`, '');
-  if (project.teamProject) lines.push('Team course project.', '');
   if (project.description) lines.push(project.description, '');
   if (project.longDescription) lines.push(collapse(project.longDescription), '');
   if (project.contributions?.length) {
@@ -70,6 +68,9 @@ export function profileMarkdown(): string {
     ...experiences.map(
       (e) => `- ${e.position}, ${e.company} (${e.startDate} to ${e.current ? 'present' : e.endDate})`
     ),
+    '',
+    'Research:',
+    ...research.map((e) => `- ${e.position}, ${e.company} (${e.startDate} to ${e.endDate})`),
     '',
     `Links: ${[siteConfig.url, ...siteConfig.socialLinks.map((l) => l.url)].join(' | ')}`,
     '',

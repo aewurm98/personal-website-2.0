@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { heroData, siteConfig } from '@/data';
+import AgentField from '@/components/ui/agent-field';
 
 export default function HeroSection() {
   const scrollToSection = (sectionId: string) => {
@@ -39,8 +40,12 @@ export default function HeroSection() {
 
   return (
     <section id="home" className="hero">
+      <AgentField />
       <div className="hero-content">
         <div className="hero-text fade-in">
+          {heroData.focus && (
+            <p className="hero-eyebrow">{heroData.focus.join(' · ')}</p>
+          )}
           <h1>
             {siteConfig.sections.hero.greeting}{' '}
             <span>{heroData.name}</span>

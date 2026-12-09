@@ -1,9 +1,73 @@
 'use client';
 
 import Image from 'next/image';
-import { experiences, internships, siteConfig } from '@/data';
+import type { Experience } from '@/types';
+import { experiences, internships, research, siteConfig } from '@/data';
+
+function TimelineCard({ experience, index }: { experience: Experience; index: number }) {
+  return (
+    <div className="timeline-item fade-in" style={{ animationDelay: `${0.3 + index * 0.1}s` }}>
+      <div className="timeline-card">
+        <div className="timeline-header">
+          <div>
+            <h4 className="timeline-title">{experience.position}</h4>
+            <p className="timeline-company">
+              {experience.companyUrl ? (
+                <a href={experience.companyUrl} target="_blank" rel="noopener noreferrer">
+                  {experience.company}
+                </a>
+              ) : (
+                experience.company
+              )}
+            </p>
+            <div className="timeline-meta">
+              <p className="timeline-location">{experience.location}</p>
+              <p className="timeline-date">
+                {experience.startDate} - {experience.current ? 'Present' : experience.endDate}
+              </p>
+            </div>
+          </div>
+          {experience.companyLogo && (
+            <a
+              href={experience.companyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="company-logo"
+            >
+              <Image
+                src={experience.companyLogo}
+                alt={`${experience.company} logo`}
+                width={32}
+                height={32}
+                style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+              />
+            </a>
+          )}
+        </div>
+
+        {experience.description.length > 0 && (
+          <div className="timeline-description">
+            <ul>
+              {experience.description.map((achievement: string, i: number) => (
+                <li key={i}>{achievement}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div className="timeline-tech">
+          {experience.technologies.map((tech) => (
+            <span key={tech} className="tech-tag">{tech}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function ExperienceSection() {
+  const { headings } = siteConfig.sections.experience;
+
   return (
     <section id="experience" className="section experience">
       <div className="container">
@@ -14,72 +78,28 @@ export default function ExperienceSection() {
 
         <div className="experience-content">
           <div className="timeline">
-            <h3 className="fade-in delay-2">{siteConfig.sections.experience.headings.workExperience}</h3>
+            <h3 className="fade-in delay-2">{headings.workExperience}</h3>
             <div className="timeline">
               {experiences.map((experience, index) => (
-                <div key={experience.id} className="timeline-item fade-in" style={{ animationDelay: `${0.3 + index * 0.1}s` }}>
-                  <div className="timeline-card">
-                    <div className="timeline-header">
-                      <div>
-                        <h4 className="timeline-title">{experience.position}</h4>
-                        <p className="timeline-company">
-                          {experience.companyUrl ? (
-                            <a href={experience.companyUrl} target="_blank" rel="noopener noreferrer">
-                              {experience.company}
-                            </a>
-                          ) : (
-                            experience.company
-                          )}
-                        </p>
-                        <div className="timeline-meta">
-                          <p className="timeline-location">{experience.location}</p>
-                          <p className="timeline-date">{experience.startDate} - {experience.current ? 'Present' : experience.endDate}</p>
-                        </div>
-                      </div>
-                      {experience.companyLogo && (
-                        <a 
-                          href={experience.companyUrl} 
-                          target="_blank" 
-                          rel="noopener noreferrer"
-                          className="company-logo"
-                        >
-                          <Image 
-                            src={experience.companyLogo} 
-                            alt={`${experience.company} logo`}
-                            width={32}
-                            height={32}
-                            style={{ width: '100%', height: '100%', objectFit: 'contain' }}
-                          />
-                        </a>
-                      )}
-                    </div>
-                    
-                    <div className="timeline-description">
-                      <ul>
-                        {experience.description.map((achievement: string, i: number) => (
-                          <li key={i}>{achievement}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    
-                    <div className="timeline-tech">
-                      {experience.technologies.map((tech) => (
-                        <span key={tech} className="tech-tag">{tech}</span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                <TimelineCard key={experience.id} experience={experience} index={index} />
+              ))}
+            </div>
+
+            <h3 id="research" className="fade-in delay-2 timeline-subheading">{headings.research}</h3>
+            <div className="timeline">
+              {research.map((experience, index) => (
+                <TimelineCard key={experience.id} experience={experience} index={index} />
               ))}
             </div>
 
             <div className="internships">
-              <h3 className="fade-in delay-2">{siteConfig.sections.experience.headings.internships}</h3>
+              <h3 className="fade-in delay-2">{headings.internships}</h3>
               <div className="internship-section">
                 <div className="timeline-marker"></div>
                 <div className="internship-grid">
                   {internships.map((internship, index) => (
-                    <div 
-                      key={internship.id} 
+                    <div
+                      key={internship.id}
                       className="internship-card-wrapper fade-in"
                       style={{ animationDelay: `${0.3 + index * 0.1}s` }}
                     >
@@ -102,14 +122,14 @@ export default function ExperienceSection() {
                             </div>
                           </div>
                           {internship.companyLogo && (
-                            <a 
-                              href={internship.companyUrl} 
-                              target="_blank" 
+                            <a
+                              href={internship.companyUrl}
+                              target="_blank"
                               rel="noopener noreferrer"
                               className="internship-logo"
                             >
-                              <Image 
-                                src={internship.companyLogo} 
+                              <Image
+                                src={internship.companyLogo}
                                 alt={`${internship.company} logo`}
                                 width={32}
                                 height={32}
@@ -125,7 +145,6 @@ export default function ExperienceSection() {
               </div>
             </div>
           </div>
-          
         </div>
       </div>
     </section>

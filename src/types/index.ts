@@ -2,6 +2,8 @@ export interface Project {
   id: string;
   slug: string;
   title: string;
+  /** Short label for jump links; falls back to title */
+  shortTitle?: string;
   description: string;
   longDescription: string;
   /** Optional: cards without an image show the title in the image area */
@@ -19,8 +21,6 @@ export interface Project {
   features?: string[];
   /** Course or organization and term, shown under the title */
   context?: string;
-  /** Shows a "Team course project" tag */
-  teamProject?: boolean;
   /** Rendered as a "What I built" list on the detail page */
   contributions?: string[];
   /** Additional labeled links (demo video, poster PDF, ...) */
@@ -55,7 +55,7 @@ export interface SkillTool {
 
 export interface Skill {
   name: string;
-  category: 'finance' | 'operations' | 'development';
+  category: 'agents' | 'ml' | 'development' | 'business';
   proficiency: 'Novice' | 'Fair' | 'Intermediate' | 'Proficient' | 'Expert';
   tools: SkillTool[];
 }
@@ -78,6 +78,8 @@ export interface HeroData {
   title: string;
   subtitle: string;
   description: string;
+  /** Short focus labels shown under the hero text */
+  focus?: string[];
   image: string;
 }
 
@@ -146,6 +148,7 @@ export interface SiteConfig {
     experience: SectionConfig & {
       headings: {
         workExperience: string;
+        research: string;
         internships: string;
         technicalSkills: string;
       };

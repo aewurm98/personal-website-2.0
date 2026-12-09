@@ -5,11 +5,12 @@ import { skills } from '@/data';
 import SkillBar from '@/components/ui/skill-bar';
 import { useIntersection } from '@/hooks/use-intersection';
 
-const categories = ['finance', 'operations', 'development'] as const;
+const categories = ['agents', 'ml', 'development', 'business'] as const;
 const categoryTitles = {
-  finance: 'Finance',
-  operations: 'Operations',
-  development: 'Development'
+  agents: 'AI Agents & Evaluation',
+  ml: 'ML & Simulation',
+  development: 'Software Development',
+  business: 'Business'
 };
 
 const containerVariants = {
@@ -45,14 +46,14 @@ export default function Skills() {
       <div className="container">
         <div className="section-title">Technical Skills</div>
         <div className="section-subtitle">
-          My expertise across different domains
+          From building and evaluating agents to the business side of shipping them
         </div>
 
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          className="skills-grid"
         >
           {categories.map((category) => (
             <motion.div

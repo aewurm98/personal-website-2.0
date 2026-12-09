@@ -1,8 +1,8 @@
 import { SiteConfig, HeroData, AboutData, Experience, Skill, Project } from '@/types';
 
 export const siteConfig: SiteConfig = {
-  title: 'Alex Wurm | Graduate Student & Entrepreneur',
-  description: 'Personal  website showcasing professional experience, technical skills, projects, and interests in tech and entrepreneurship.',
+  title: 'Alex Wurm | AI Agents, Evaluation & Simulation',
+  description: 'Alex Wurm is an MBA candidate at Stanford GSB who builds and evaluates AI agents and studies how to simulate operations, including the people in them, faithfully enough to test agents before they make real decisions.',
   author: 'Alex Wurm',
   url: 'https://alexwurm.com',
   email: 'alexwurm@stanford.edu',
@@ -36,7 +36,7 @@ export const siteConfig: SiteConfig = {
     },
     projects: {
       title: 'Projects',
-      subtitle: 'A selection of personal project I have worked on.',
+      subtitle: 'Building, evaluating and simulating AI agents at Stanford and AWS.',
       categories: {
         all: 'All Projects',
         web: 'Web Development',
@@ -45,7 +45,7 @@ export const siteConfig: SiteConfig = {
         data: 'Data Science',
         other: 'Other'
       },
-      viewAll: 'View All Projects →',
+      viewAll: 'View all projects →',
       viewDetails: 'View Details →'
     },
     experience: {
@@ -53,6 +53,7 @@ export const siteConfig: SiteConfig = {
       subtitle: 'My professional journey and areas of expertise.',
       headings: {
         workExperience: 'Work Experience',
+        research: 'Research Experience',
         internships: 'Internship Experience',
         technicalSkills: 'Technical Skills'
       }
@@ -89,12 +90,12 @@ export const siteConfig: SiteConfig = {
       },
       connect: {
         title: "Let's Connect",
-        description: "I'm always interested in hearing about new opportunities and exciting projects. Whether you have a question or just want to say hi, feel free to reach out!"
+        description: "I'm always glad to talk with people working on AI agents, evaluation and simulation. Whether you have a question or just want to say hi, feel free to reach out!"
       },
       status: {
         title: 'Current Status',
-        text: 'Available for new opportunities',
-        tags: ['Open to Work', 'Internships', 'Projects', 'Advisory', 'Investments']
+        text: 'MBA candidate at Stanford GSB, focused on AI agents and simulation',
+        tags: ['AI Agents', 'Agent Evaluation', 'Simulation', 'Research Collaborations', 'Startups']
       },
       contactMethods: {
         email: 'Email',
@@ -108,22 +109,23 @@ export const siteConfig: SiteConfig = {
 export const heroData: HeroData = {
   name: 'Alex Wurm',
   title: 'MBA Candidate @ Stanford GSB',
-  subtitle: 'Investor, Advisor & AI Enthusiast',
-  description: 'Building technology solutions that leverage AI to enhance individual health & wellness and business operations.',
+  subtitle: 'AI Agents, Evaluation & Simulation',
+  description: 'I build and evaluate AI agents. I want to build simulations of operations, including the people in them, that are faithful enough to test and train agents before they make real decisions.',
+  focus: ['AI agents', 'Agent evaluation', 'Simulation'],
   image: '/images/profile.jpg'
 };
 
 export const aboutData: AboutData = {
-  description: `I'm an MBA student with a passion for software, digital health & artificial intelligence. 
-  With 5+ years of experience in consulting, startups & private equity investing, I specialize in building scalable products & business models.
-  I am interested in Summer 2026 roles where I can leverage my technical & financial expertise to innovate in enterprise tech & healthcare.`,
+  description: `I trained as a chemical engineer at Cornell, where I learned to model a process with equations, simulate it and tune its controls. I then worked in consulting at Bain, in product and growth at Voyage, where I built a contextual-bandit model that decided when to message shoppers and what to offer them, and in software investing at Serent.
+  At Stanford I have prioritized computer science electives. I built agents in CS 329Z, MS&E 203 and CS 323, worked on skills for customers' coding agents at AWS, and researched what it takes to run agents in production with Professor Kostas Bimpikis.
+  The question I keep coming back to: when can you trust a simulation enough to make decisions based on it?`,
   interests: [
-    'Machine Learning & AI',
-    'Web Development',
+    'AI Agents',
+    'Agent Evaluation',
+    'Simulating People & Operations',
+    'Reinforcement Learning',
     'Natural Language Processing',
-    'B2B Healthcare IT',
-    'Precision Drug Discovery',
-    'Internet of Medical Things'
+    'Operations & Supply Chains'
   ],
   education: [
     {
@@ -142,10 +144,10 @@ export const aboutData: AboutData = {
     }
   ],
   stats: [
-    { value: '5+', label: 'Years Experience' },
-    { value: '30+', label: 'Software Companies Evaluated' },
+    { value: '5+', label: 'Years in Industry' },
     { value: '4,000+', label: 'Programming Hours' },
-    { value: '5', label: 'Board Advisor Roles' }
+    { value: '25+', label: 'Interviews on Agents in Production' },
+    { value: '0', label: 'Unapproved Charges in 168 Steward Runs' }
   ]
 };
 
@@ -155,7 +157,7 @@ export const internships: Experience[] = [
     company: 'Kindeva Drug Delivery',
     companyUrl: 'https://www.kindevadd.com/',
     companyLogo: '/images/kindeva.png',
-    position: 'Strategy & Operations Associate',
+    position: 'Information Technology & Business Operations Intern',
     location: 'St. Paul, MN',
     startDate: 'July 2020',
     endDate: 'September 2020',
@@ -181,7 +183,7 @@ export const internships: Experience[] = [
     company: 'Procter & Gamble',
     companyUrl: 'https://us.pg.com/',
     companyLogo: '/images/procter_and_gamble.png',
-    position: 'Process Engineering Intern',
+    position: 'Manufacturing Process Engineering Intern',
     location: 'Cincinnati, OH',
     startDate: 'May 2018',
     endDate: 'August 2018',
@@ -205,21 +207,44 @@ export const internships: Experience[] = [
   }
 ];
 
-export const experiences: Experience[] = [
+export const research: Experience[] = [
   {
     id: 'gsb-research',
     company: 'Stanford Graduate School of Business',
     companyUrl: 'https://www.gsb.stanford.edu',
+    companyLogo: '/images/stanford-gsb-logo.png',
     position: 'Graduate Student Researcher (Advisor: Prof. Kostas Bimpikis)',
     location: 'Stanford, CA',
     startDate: 'April 2026',
     endDate: 'December 2026',
     current: false,
     description: [
-      'Studied infrastructure to observe, evaluate & manage AI agents through 25 interviews with builders, enterprise buyers & investors'
+      'Studied infrastructure to observe, evaluate & manage AI agents through 25 interviews with builders, enterprise buyers & investors',
+      'Built agent systems for commerce, operations management simulations & group travel management',
+      'Clearest finding: the tools to watch agents already exist, but the tools to evaluate and manage them do not'
     ],
     technologies: ['AI Agents', 'Agent Evaluation', 'Interview Research']
   },
+  {
+    id: 'cornell-capstone',
+    company: 'Cornell University, Smith School of Chemical & Biomolecular Engineering',
+    companyUrl: 'https://www.cheme.cornell.edu',
+    companyLogo: '/images/cornell-logo.png',
+    position: 'Team Lead, Procter & Gamble Technical Excellence Research Partnership (Advisor: Dr. Kathleen Vaeth)',
+    location: 'Ithaca, NY',
+    startDate: 'January 2020',
+    endDate: 'May 2020',
+    current: false,
+    description: [
+      'Pioneered plastic-free packaging for Native® Deodorant in partnership with P&G personal care engineering',
+      'Led a team of four designing and simulating the manufacturing process and supply chain with M-Star computational fluid dynamics software, after COVID ended in-person testing',
+      'Delivered a 150+ page design basis memorandum and project execution plan to P&G leadership'
+    ],
+    technologies: ['Process Simulation', 'Computational Fluid Dynamics', 'Supply Chain Design']
+  }
+];
+
+export const experiences: Experience[] = [
   {
     id: 'aws',
     company: 'Amazon Web Services',
@@ -244,7 +269,7 @@ export const experiences: Experience[] = [
     position: 'Technology Investing Associate',
     location: 'Austin, TX',
     startDate: 'July 2023',
-    endDate: 'August 2025',
+    endDate: 'July 2025',
     current: false,
     description: [
       'Led diligence on 25+ enterprise software companies and closed 4 transactions from $10M - $100M',
@@ -290,126 +315,124 @@ export const experiences: Experience[] = [
 ];
 
 export const skills: Skill[] = [
-  // Finance Skills
+  // AI agents & evaluation
   {
-    name: 'Financial modeling',
-    category: 'finance',
-    proficiency: 'Expert',
-    tools: [
-      { name: 'Microsoft Excel', icon: 'excel' },
-      { name: 'PowerBI', icon: 'powerbi' },
-      { name: 'Tableau', icon: 'tableau' },
-      { name: 'Looker', icon: 'looker' },
-      { name: 'QuickBooks', icon: 'quickbooks' },
-      { name: 'Pitchbook', icon: 'pitchbook' },
-      { name: 'Capital IQ', icon: 'capitaliq' }
-    ]
-  },
-  {
-    name: 'Data visualization',
-    category: 'finance',
+    name: 'Agent building',
+    category: 'agents',
     proficiency: 'Proficient',
     tools: [
-      { name: 'Microsoft Excel', icon: 'excel' },
-      { name: 'PowerBI', icon: 'powerbi' },
-      { name: 'Tableau', icon: 'tableau' },
-      { name: 'Looker', icon: 'looker' }
+      { name: 'Python' },
+      { name: 'LLM tool calling' },
+      { name: 'MCP' },
+      { name: 'Agent Skills' },
+      { name: 'LangGraph' },
+      { name: 'Claude API' }
     ]
   },
   {
-    name: 'Financial statement analysis',
-    category: 'finance',
-    proficiency: 'Expert',
+    name: 'Agent evaluation',
+    category: 'agents',
+    proficiency: 'Proficient',
     tools: [
-      { name: 'Microsoft Excel', icon: 'excel' },
-      { name: 'QuickBooks', icon: 'quickbooks' },
-      { name: 'Pitchbook', icon: 'pitchbook' },
-      { name: 'Capital IQ', icon: 'capitaliq' }
+      { name: 'Braintrust' },
+      { name: 'MLflow' },
+      { name: 'Promptfoo' }
     ]
   },
 
-  // Operations Skills
+  // ML & simulation
   {
-    name: 'Agile/scrum',
-    category: 'operations',
-    proficiency: 'Proficient',
+    name: 'Deep learning & NLP',
+    category: 'ml',
+    proficiency: 'Intermediate',
     tools: [
-      { name: 'Trello', icon: 'trello' },
-      { name: 'Asana', icon: 'asana' },
-      { name: 'ClickUp', icon: 'clickup' },
-      { name: 'Jira', icon: 'jira' }
+      { name: 'PyTorch' },
+      { name: 'Hugging Face' },
+      { name: 'Modal' }
     ]
   },
   {
-    name: 'Go-to-market',
-    category: 'operations',
+    name: 'Simulation & optimization',
+    category: 'ml',
+    proficiency: 'Intermediate',
+    tools: [
+      { name: 'DEAP' },
+      { name: 'M-Star CFD' },
+      { name: 'Matlab' }
+    ]
+  },
+  {
+    name: 'Data science',
+    category: 'ml',
     proficiency: 'Expert',
     tools: [
-      { name: 'Linear', icon: 'linear' },
-      { name: 'Google Analytics', icon: 'google-analytics' },
-      { name: 'Salesforce', icon: 'salesforce' },
-      { name: 'Hubspot', icon: 'hubspot' }
-    ]
-  },
-  {
-    name: 'Performance management',
-    category: 'operations',
-    proficiency: 'Proficient',
-    tools: [
-      { name: 'Linear', icon: 'linear' },
-      { name: 'Google Analytics', icon: 'google-analytics' },
-      { name: 'Salesforce', icon: 'salesforce' },
-      { name: 'Hubspot', icon: 'hubspot' }
+      { name: 'Python' },
+      { name: 'Pandas' },
+      { name: 'scikit-learn' },
+      { name: 'Jupyter' }
     ]
   },
 
-  // Development Skills
+  // Development
   {
     name: 'Frontend',
     category: 'development',
     proficiency: 'Proficient',
     tools: [
-      { name: 'HTML', icon: 'html' },
-      { name: 'CSS', icon: 'css' },
-      { name: 'JavaScript', icon: 'javascript' },
-      { name: 'TypeScript', icon: 'typescript' },
-      { name: 'React', icon: 'react' },
-      { name: 'Next.js', icon: 'nextjs' }
+      { name: 'TypeScript' },
+      { name: 'React' },
+      { name: 'Next.js' },
+      { name: 'HTML/CSS' }
     ]
   },
   {
-    name: 'Database',
+    name: 'Backend & deployment',
     category: 'development',
     proficiency: 'Proficient',
     tools: [
-      { name: 'SQL', icon: 'sql' },
-      { name: 'Java', icon: 'java' }
-    ]
-  },
-  {
-    name: 'AI/ML',
-    category: 'development',
-    proficiency: 'Intermediate',
-    tools: [
-      { name: 'Python', icon: 'python' },
-      { name: 'Jupyter', icon: 'jupyter' }
-    ]
-  },
-  {
-    name: 'Data science',
-    category: 'development',
-    proficiency: 'Expert',
-    tools: [
-      { name: 'Python', icon: 'python' },
-      { name: 'Matlab', icon: 'matlab' }
+      { name: 'FastAPI' },
+      { name: 'SQL' },
+      { name: 'Supabase' },
+      { name: 'Google Cloud Run' },
+      { name: 'AWS' }
     ]
   },
   {
     name: 'Code management',
     category: 'development',
     proficiency: 'Intermediate',
+    tools: [{ name: 'Git' }]
+  },
+
+  // Business
+  {
+    name: 'Financial modeling',
+    category: 'business',
+    proficiency: 'Expert',
     tools: [
-      { name: 'Git', icon: 'git' }
+      { name: 'Microsoft Excel' },
+      { name: 'Pitchbook' },
+      { name: 'Capital IQ' }
+    ]
+  },
+  {
+    name: 'Go-to-market',
+    category: 'business',
+    proficiency: 'Expert',
+    tools: [
+      { name: 'Salesforce' },
+      { name: 'Hubspot' },
+      { name: 'Google Analytics' }
+    ]
+  },
+  {
+    name: 'Data visualization',
+    category: 'business',
+    proficiency: 'Proficient',
+    tools: [
+      { name: 'Tableau' },
+      { name: 'PowerBI' },
+      { name: 'Looker' }
     ]
   }
 ];
@@ -589,8 +612,9 @@ export const projects: Project[] = [
     description: 'Personal AI agent that books hotels within spending limits, tested in a simulated world.',
     longDescription: `Steward books travel inside spending limits the user sets. The AI model decides what to book, and fixed rules in code decide whether money moves: under the limit a charge goes through, over it Steward asks first, and anything the user didn't allow is blocked. We evaluated it in a simulated world of sandbox merchants on a simulated clock, with traps like sponsored listings and hidden bag fees. In 168 final evaluation runs, no charge went through without approval. We still chose not to launch, because the agent picked the right hotel in only 14 to 15 of 21 tasks against a target of 19.`,
     context: 'Stanford CS 329Z (Engineering AI Agents) and MS&E 203 (Building and Evaluating AI Products), Autumn 2026',
-    teamProject: true,
+    image: '/images/projects/steward.jpg',
     technologies: ['Python', 'LLM tool calling', 'Braintrust', 'LiteAPI', 'Telegram', 'Google Cloud Run'],
+    links: [{ label: 'Demo video', url: 'https://youtu.be/K7AUH2zqsCk' }],
     category: 'ai',
     featured: true,
     date: '2026-09-21',
@@ -610,17 +634,18 @@ export const projects: Project[] = [
       'Live hotel rates',
       'Telegram approvals'
     ]
-    // TODO(if the demo video is public): links: [{ label: 'Demo video', url: 'https://youtu.be/K7AUH2zqsCk' }]
   },
   {
     id: '9',
     slug: 'aera',
     title: 'AERA (Agentic Engineering Arena)',
+    shortTitle: 'AERA',
     description: 'Evolutionary engine that tunes multi-agent AI workflows in simulated operations.',
     longDescription: `AERA searches for better configurations of multi-agent AI systems by running them in simulation. We built two test environments, a factory floor and a supply-chain network, where agents play roles like procurement, operations and sales. We then compared three ways of evolving their setup between simulated episodes: deterministic mutation, a genetic algorithm, and an LLM that proposes the next design from episode metrics. Our biggest open risk was simulation fidelity: if the simulation doesn't match real operations, optimized designs won't transfer to the physical floor.`,
     context: 'Stanford CS 323 / ECON 295 (The AI Awakening), Spring 2026',
-    teamProject: true,
+    image: '/images/projects/aera.jpg',
     technologies: ['Python', 'DEAP', 'LangGraph', 'Claude API', 'FastAPI', 'React'],
+    links: [{ label: 'Demo video: supply-chain simulation', url: 'https://www.loom.com/share/f9a122ba0c444be9bd2e6c8bc804ba8d' }],
     category: 'ai',
     featured: true,
     date: '2026-03-30',
@@ -640,15 +665,16 @@ export const projects: Project[] = [
       'Engine comparison',
       'Live evolution charts'
     ]
-    // TODO(if the Loom demo shows AERA): links: [{ label: 'Demo video', url: 'https://www.loom.com/share/f9a122ba0c444be9bd2e6c8bc804ba8d' }]
   },
   {
     id: '10',
     slug: 'aws-s3-skill',
     title: 'aws-storage agent skill',
+    shortTitle: 'aws-storage skill',
     description: 'Open-source skill that helps AI coding agents choose, configure and troubleshoot AWS storage.',
     longDescription: `The aws-storage skill is part of the Agent Toolkit for AWS, an open-source library of skills that help AI coding agents such as Claude Code, Codex, Cursor and Kiro build on AWS. It gives an agent what it needs to select, compare and troubleshoot AWS object, file and block storage, including Amazon S3, EFS, FSx and EBS, and to answer cost, performance, configuration and security questions.`,
     context: 'Amazon Web Services, S3 & Data Analytics, Summer 2026',
+    image: '/images/projects/aws-storage-skill.jpg',
     technologies: ['Python', 'MLflow', 'Promptfoo', 'Claude Code', 'Kiro'],
     category: 'ai',
     githubUrl: 'https://github.com/aws/agent-toolkit-for-aws',
@@ -675,11 +701,13 @@ export const projects: Project[] = [
     id: '11',
     slug: 'cs224n',
     title: 'Robust fine-tuning of GPT-2 with SMART regularization and LoRA',
+    shortTitle: 'GPT-2 fine-tuning (CS 224N)',
     description: 'GPT-2 built from scratch and fine-tuned for sentiment, paraphrase detection and sonnet generation.',
     longDescription: `Our team implemented GPT-2 from scratch and fine-tuned it for sentiment analysis, paraphrase detection and sonnet generation. We tested two extensions: SMART, an adversarial smoothness regularizer meant to reduce overfitting during fine-tuning, and LoRA, which trains small low-rank adapters instead of the full model. Our best paraphrase model reached 89.1% dev accuracy. Our main finding was that careful training procedure and correct implementation mattered as much as the extensions themselves.`,
     context: 'Stanford CS 224N (NLP with Deep Learning), Winter 2026. Poster presented March 16, 2026.',
-    teamProject: true,
+    image: '/images/projects/cs224n-poster.jpg',
     technologies: ['Python', 'PyTorch', 'Hugging Face', 'Modal'],
+    links: [{ label: 'Poster (PDF)', url: '/files/cs224n-poster.pdf' }],
     category: 'ai',
     featured: true,
     date: '2026-01-05',
@@ -698,7 +726,5 @@ export const projects: Project[] = [
       'Sentiment analysis',
       'Sonnet generation'
     ]
-    // TODO(when PDF is added at public/files/cs224n-poster.pdf):
-    // links: [{ label: 'Poster (PDF)', url: '/files/cs224n-poster.pdf' }]
   }
 ];
