@@ -17,6 +17,7 @@ const filters: { id: string; name: string; match: (p: Project) => boolean }[] = 
 export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState('ai');
   const [expanded, setExpanded] = useState(false);
+  const [highlighted, setHighlighted] = useState<string | null>(null);
   const sorted = useMemo(() => sortProjects(projects), []);
 
   const filtered = sorted.filter(filters.find((f) => f.id === activeFilter)!.match);
@@ -31,6 +32,7 @@ export default function ProjectsSection() {
     const filter = filters.find((f) => f.id !== 'all' && f.match(project)) ?? filters[filters.length - 1];
     setActiveFilter(filter.id);
     setExpanded(true);
+    setHighlighted(slug);
     // Scroll once the page has finished loading, then again in case images above the card shift the layout.
     const scroll = () =>
       [0, 400, 1000].forEach((ms) =>
@@ -45,6 +47,14 @@ export default function ProjectsSection() {
     if (document.readyState === 'complete') scroll();
     else window.addEventListener('load', scroll, { once: true });
   }, [sorted]);
+
+  // The highlight stays until the visitor clicks or taps anywhere.
+  useEffect(() => {
+    if (!highlighted) return;
+    const clear = () => setHighlighted(null);
+    window.addEventListener('pointerdown', clear, { once: true });
+    return () => window.removeEventListener('pointerdown', clear);
+  }, [highlighted]);
 
   useEffect(() => {
     openFromHash();
@@ -77,7 +87,12 @@ export default function ProjectsSection() {
 
         <div className="projects-grid">
           {visible.map((project) => (
-            <ProjectCard key={project.id} project={project} anchor />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              anchor
+              className={highlighted === project.slug ? 'is-linked' : ''}
+            />
           ))}
         </div>
 

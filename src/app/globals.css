@@ -2591,3 +2591,9 @@ footer {
 .projects .agent-note {
   text-align: center;
 }
+
+/* The card a #slug link points to (from the CV or "Back to projects") */
+.project-card.is-linked {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
