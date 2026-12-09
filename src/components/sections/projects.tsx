@@ -34,7 +34,13 @@ export default function ProjectsSection() {
     // Scroll once the page has finished loading, then again in case images above the card shift the layout.
     const scroll = () =>
       [0, 400, 1000].forEach((ms) =>
-        setTimeout(() => document.getElementById(slug)?.scrollIntoView({ block: 'start' }), ms)
+        setTimeout(() => {
+          const card = document.getElementById(slug);
+          if (!card) return;
+          // Instant jump below the fixed nav; smooth scrolling can stall in background tabs.
+          const top = card.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top, behavior: 'instant' as ScrollBehavior });
+        }, ms)
       );
     if (document.readyState === 'complete') scroll();
     else window.addEventListener('load', scroll, { once: true });
