@@ -5,7 +5,7 @@ import ProjectCard from '@/components/ui/project-card';
 
 const title = `Projects | ${siteConfig.author}`;
 const description =
-  'Projects by Alex Wurm, including Steward, AERA, agent skills for Amazon S3, and robust fine-tuning of GPT-2 with SMART regularization and LoRA.';
+  'Projects by Alex Wurm, including Steward, AERA, the aws-storage agent skill, and robust fine-tuning of GPT-2 with SMART regularization and LoRA.';
 const url = `${siteConfig.url}/projects`;
 
 export const metadata: Metadata = {
