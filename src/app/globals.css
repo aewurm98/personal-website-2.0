@@ -2517,3 +2517,77 @@ footer {
 .project-detail-content {
   overflow-x: clip;
 }
+
+/* Project detail: walkthrough and screenshots */
+.project-walkthrough {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.project-walkthrough li {
+  counter-increment: step;
+  position: relative;
+  padding: 0.875rem 1rem 0.875rem 3rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  color: #374151;
+  line-height: 1.6;
+}
+
+.project-walkthrough li::before {
+  content: counter(step);
+  position: absolute;
+  left: 1rem;
+  top: 0.875rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background: #2563eb;
+  color: white;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-gallery {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.project-gallery figure {
+  margin: 0;
+}
+
+.project-gallery a {
+  display: block;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.project-gallery a:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.project-gallery figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+.filter-btn:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.projects .agent-note {
+  text-align: center;
+}

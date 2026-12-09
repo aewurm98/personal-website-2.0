@@ -2,8 +2,6 @@ export interface Project {
   id: string;
   slug: string;
   title: string;
-  /** Short label for jump links; falls back to title */
-  shortTitle?: string;
   description: string;
   longDescription: string;
   /** Optional: cards without an image show the title in the image area */
@@ -27,6 +25,10 @@ export interface Project {
   links?: ProjectLink[];
   /** Explicit sort position; projects with an order come first, ascending */
   order?: number;
+  /** Extra captioned images on the detail page */
+  gallery?: { src: string; caption: string }[];
+  /** A short step-by-step example on the detail page */
+  walkthrough?: { title: string; steps: string[] };
 }
 
 export interface ProjectLink {

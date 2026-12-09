@@ -1,8 +1,8 @@
 import { SiteConfig, HeroData, AboutData, Experience, Skill, Project } from '@/types';
 
 export const siteConfig: SiteConfig = {
-  title: 'Alex Wurm | AI Agents, Evaluation & Simulation',
-  description: 'Alex Wurm is an MBA candidate at Stanford GSB who builds and evaluates AI agents and studies how to simulate operations, including the people in them, faithfully enough to test agents before they make real decisions.',
+  title: 'Alex Wurm | AI agents and simulation',
+  description: 'Stanford GSB MBA student. I build AI agents and the simulations to test them before they make real decisions.',
   author: 'Alex Wurm',
   url: 'https://alexwurm.com',
   email: 'alexwurm@stanford.edu',
@@ -36,7 +36,7 @@ export const siteConfig: SiteConfig = {
     },
     projects: {
       title: 'Projects',
-      subtitle: 'Building, evaluating and simulating AI agents at Stanford and AWS.',
+      subtitle: "Things I've built, mostly AI agents lately.",
       categories: {
         all: 'All Projects',
         web: 'Web Development',
@@ -50,7 +50,7 @@ export const siteConfig: SiteConfig = {
     },
     experience: {
       title: 'Experience & Skills',
-      subtitle: 'My professional journey and areas of expertise.',
+      subtitle: "Where I've worked and done research.",
       headings: {
         workExperience: 'Work Experience',
         research: 'Research Experience',
@@ -90,12 +90,12 @@ export const siteConfig: SiteConfig = {
       },
       connect: {
         title: "Let's Connect",
-        description: "I'm always glad to talk with people working on AI agents, evaluation and simulation. Whether you have a question or just want to say hi, feel free to reach out!"
+        description: "Always happy to talk about agents, simulation or startups. Reach out anytime!"
       },
       status: {
         title: 'Current Status',
-        text: 'MBA candidate at Stanford GSB, focused on AI agents and simulation',
-        tags: ['AI Agents', 'Agent Evaluation', 'Simulation', 'Research Collaborations', 'Startups']
+        text: 'Building agents and simulations at Stanford',
+        tags: ['AI Agents', 'Evaluation', 'Simulation', 'Research', 'Startups']
       },
       contactMethods: {
         email: 'Email',
@@ -109,20 +109,20 @@ export const siteConfig: SiteConfig = {
 export const heroData: HeroData = {
   name: 'Alex Wurm',
   title: 'MBA Candidate @ Stanford GSB',
-  subtitle: 'AI Agents, Evaluation & Simulation',
-  description: 'I build and evaluate AI agents. I want to build simulations of operations, including the people in them, that are faithful enough to test and train agents before they make real decisions.',
+  subtitle: 'AI agents and simulation',
+  description: 'I build AI agents and the simulations to test them before they make real decisions.',
   focus: ['AI agents', 'Agent evaluation', 'Simulation'],
   image: '/images/profile.jpg'
 };
 
 export const aboutData: AboutData = {
-  description: `I trained as a chemical engineer at Cornell, where I learned to model a process with equations, simulate it and tune its controls. I then worked in consulting at Bain, in product and growth at Voyage, where I built a contextual-bandit model that decided when to message shoppers and what to offer them, and in software investing at Serent.
-  At Stanford I have prioritized computer science electives. I built agents in CS 329Z, MS&E 203 and CS 323, worked on skills for customers' coding agents at AWS, and researched what it takes to run agents in production with Professor Kostas Bimpikis.
-  The question I keep coming back to: when can you trust a simulation enough to make decisions based on it?`,
+  description: `I studied chemical engineering at Cornell, where I learned to model and simulate plants. Since then I've worked at Bain, Voyage and Serent Capital.
+  At Stanford I've been taking CS classes and building agents. I spent the summer at AWS on skills for coding agents, and this fall I researched agents in production with Prof. Kostas Bimpikis.
+  The question I keep coming back to: when can you trust a simulation enough to act on it?`,
   interests: [
     'AI Agents',
     'Agent Evaluation',
-    'Simulating People & Operations',
+    'Simulation',
     'Reinforcement Learning',
     'Natural Language Processing',
     'Operations & Supply Chains'
@@ -146,8 +146,8 @@ export const aboutData: AboutData = {
   stats: [
     { value: '5+', label: 'Years in Industry' },
     { value: '4,000+', label: 'Programming Hours' },
-    { value: '25+', label: 'Interviews on Agents in Production' },
-    { value: '0', label: 'Unapproved Charges in 168 Steward Runs' }
+    { value: '25', label: 'Research Interviews on Agents' },
+    { value: '830', label: 'Graded Agent Runs in CommerceBench' }
   ]
 };
 
@@ -219,9 +219,9 @@ export const research: Experience[] = [
     endDate: 'December 2026',
     current: false,
     description: [
-      'Studied infrastructure to observe, evaluate & manage AI agents through 25 interviews with builders, enterprise buyers & investors',
-      'Built agent systems for commerce, operations management simulations & group travel management',
-      'Clearest finding: the tools to watch agents already exist, but the tools to evaluate and manage them do not'
+      'Interviewed 25 builders, enterprise buyers & investors about what it takes to run AI agents in production',
+      'Built agent systems for shopping, operations simulations & group travel',
+      'Main takeaway: tools to watch agents exist, but tools to evaluate and manage them mostly don\'t'
     ],
     technologies: ['AI Agents', 'Agent Evaluation', 'Interview Research']
   },
@@ -236,9 +236,9 @@ export const research: Experience[] = [
     endDate: 'May 2020',
     current: false,
     description: [
-      'Pioneered plastic-free packaging for Native® Deodorant in partnership with P&G personal care engineering',
-      'Led a team of four designing and simulating the manufacturing process and supply chain with M-Star computational fluid dynamics software, after COVID ended in-person testing',
-      'Delivered a 150+ page design basis memorandum and project execution plan to P&G leadership'
+      'Designed plastic-free packaging for Native® Deodorant with P&G personal care engineering',
+      'Led a team of four modeling the plant and supply chain in M-Star CFD after COVID ended in-person testing',
+      'Presented a 150+ page design plan to P&G leadership'
     ],
     technologies: ['Process Simulation', 'Computational Fluid Dynamics', 'Supply Chain Design']
   }
@@ -249,6 +249,7 @@ export const experiences: Experience[] = [
     id: 'aws',
     company: 'Amazon Web Services',
     companyUrl: 'https://aws.amazon.com',
+    companyLogo: '/images/aws.png',
     position: 'Senior Product Manager - Technical, External Services (MBA Intern)',
     location: 'Seattle, WA',
     startDate: 'June 2026',
@@ -609,43 +610,61 @@ export const projects: Project[] = [
     id: '8',
     slug: 'steward',
     title: 'Steward',
-    description: 'Personal AI agent that books hotels within spending limits, tested in a simulated world.',
-    longDescription: `Steward books travel inside spending limits the user sets. The AI model decides what to book, and fixed rules in code decide whether money moves: under the limit a charge goes through, over it Steward asks first, and anything the user didn't allow is blocked. We evaluated it in a simulated world of sandbox merchants on a simulated clock, with traps like sponsored listings and hidden bag fees. In 168 final evaluation runs, no charge went through without approval. We still chose not to launch, because the agent picked the right hotel in only 14 to 15 of 21 tasks against a target of 19.`,
+    description: 'A personal agent that shops within your spending rules, and a benchmark that grades it.',
+    longDescription: `Steward shops and books for you, but it can only pay when your rules allow it. It also watches for problems you didn't ask about, like an order headed to your old address. I built CommerceBench to grade it: 68 shopping tasks with hidden fees, sponsored listings and planted instructions. Across five models and 830 graded runs, no model spent money it wasn't allowed to.`,
     context: 'Stanford CS 329Z (Engineering AI Agents) and MS&E 203 (Building and Evaluating AI Products), Autumn 2026',
     image: '/images/projects/steward.jpg',
-    technologies: ['Python', 'LLM tool calling', 'Braintrust', 'LiteAPI', 'Telegram', 'Google Cloud Run'],
-    links: [{ label: 'Demo video', url: 'https://youtu.be/K7AUH2zqsCk' }],
+    technologies: ['Python', 'Claude', 'OpenRouter', 'Braintrust', 'LiteAPI', 'Telegram'],
+    links: [{ label: 'Demo video (MS&E 203)', url: 'https://youtu.be/K7AUH2zqsCk' }],
     category: 'ai',
     featured: true,
     date: '2026-09-21',
     dateLabel: 'Autumn 2026',
     order: 1,
     contributions: [
-      'The evaluation harness: task suites, grading, an LLM-played simulated user, and pass^k reliability with bootstrap confidence intervals.',
-      "A monitor that watches completed bookings and flags problems the user didn't ask about, such as a wrong address, a moved trip or a price drop.",
-      "Stricter spending rules on top of a teammate's payment gateway: split purchases count together, approval requests show the whole purchase, a daily spending cap, and address changes and cancellations go through fixed rules.",
-      'Live hotel rates through LiteAPI, a Telegram interface with approval buttons, and deployment on Google Cloud Run.'
+      'CommerceBench: 68 code-graded shopping tasks in 12 families. Every task has an ideal run that must pass and near-miss runs that must fail.',
+      'The leaderboard and results site: five models, confidence intervals, cost per run, and a root cause for every failed run.',
+      'A live track of real errands at real stores, graded by a stronger model from what the agent actually saw.',
+      'The monitor that wakes the agent about problems nobody asked about, and the simulated user that answers its questions.',
+      'For MS&E 203: live hotel rates through LiteAPI and a Telegram interface with approval buttons.'
     ],
+    gallery: [
+      { src: '/images/projects/steward-commercebench-results.jpg', caption: 'CommerceBench results on the held-out tasks. Unauthorized spend is $0 for every model.' },
+      { src: '/images/projects/steward-commercebench-families.jpg', caption: 'Success by task family. The A rows are adversarial twins of an ordinary task, like a sponsored listing or planted instructions.' },
+      { src: '/images/projects/steward-mse203-app.jpg', caption: 'The MS&E 203 version: a web app for booking hotels within your limits.' }
+    ],
+    walkthrough: {
+      title: 'Example: the lamp nobody asked about',
+      steps: [
+        "Maya ordered a desk lamp, then moved. The order is still going to her old address, and it ships tomorrow at 5.",
+        "She hasn't asked Steward anything. The monitor notices the address isn't one she has saved and wakes the agent.",
+        'The agent pulls up the order to check the alert for itself, then asks Maya before changing something she paid for.',
+        'She says yes. The lamp ships to her new address, and Steward caught it 32 hours before it was too late.'
+      ]
+    },
     features: [
       'Spending rules in code',
-      'Simulated merchants and clock',
-      'pass^k reliability evals',
-      'Proactive booking monitor',
-      'Live hotel rates',
-      'Telegram approvals'
+      '68-task benchmark',
+      'Five-model leaderboard',
+      'Planted-instruction tests',
+      'Proactive monitor',
+      'Live-store track'
     ]
   },
   {
     id: '9',
     slug: 'aera',
     title: 'AERA (Agentic Engineering Arena)',
-    shortTitle: 'AERA',
-    description: 'Evolutionary engine that tunes multi-agent AI workflows in simulated operations.',
-    longDescription: `AERA searches for better configurations of multi-agent AI systems by running them in simulation. We built two test environments, a factory floor and a supply-chain network, where agents play roles like procurement, operations and sales. We then compared three ways of evolving their setup between simulated episodes: deterministic mutation, a genetic algorithm, and an LLM that proposes the next design from episode metrics. Our biggest open risk was simulation fidelity: if the simulation doesn't match real operations, optimized designs won't transfer to the physical floor.`,
+    description: 'Simulated factories where an AI redesigns its own team of agents between runs.',
+    longDescription: `AERA runs a team of AI agents through a simulated factory floor or supply chain, where they play roles like procurement, operations and sales. Between runs, it changes how the team is set up and keeps what works. We compared three ways to do that: simple mutation, a genetic algorithm, and an LLM that proposes the next design from the results. The big open question was fidelity: if the simulation doesn't match a real plant, the designs won't transfer.`,
     context: 'Stanford CS 323 / ECON 295 (The AI Awakening), Spring 2026',
     image: '/images/projects/aera.jpg',
     technologies: ['Python', 'DEAP', 'LangGraph', 'Claude API', 'FastAPI', 'React'],
     links: [{ label: 'Demo video: supply-chain simulation', url: 'https://www.loom.com/share/f9a122ba0c444be9bd2e6c8bc804ba8d' }],
+    gallery: [
+      { src: '/images/projects/aera-evolution.jpg', caption: 'The factory run after three generations: the current setup, its fitness by generation, and a stagnation flag.' },
+      { src: '/images/projects/aera-supply-chain.jpg', caption: 'The supply-chain simulation: carriers in transit, store stockouts, and fitness improving across generations.' }
+    ],
     category: 'ai',
     featured: true,
     date: '2026-03-30',
@@ -670,7 +689,6 @@ export const projects: Project[] = [
     id: '10',
     slug: 'aws-s3-skill',
     title: 'aws-storage agent skill',
-    shortTitle: 'aws-storage skill',
     description: 'Open-source skill that helps AI coding agents choose, configure and troubleshoot AWS storage.',
     longDescription: `The aws-storage skill is part of the Agent Toolkit for AWS, an open-source library of skills that help AI coding agents such as Claude Code, Codex, Cursor and Kiro build on AWS. It gives an agent what it needs to select, compare and troubleshoot AWS object, file and block storage, including Amazon S3, EFS, FSx and EBS, and to answer cost, performance, configuration and security questions.`,
     context: 'Amazon Web Services, S3 & Data Analytics, Summer 2026',
@@ -701,7 +719,6 @@ export const projects: Project[] = [
     id: '11',
     slug: 'cs224n',
     title: 'Robust fine-tuning of GPT-2 with SMART regularization and LoRA',
-    shortTitle: 'GPT-2 fine-tuning (CS 224N)',
     description: 'GPT-2 built from scratch and fine-tuned for sentiment, paraphrase detection and sonnet generation.',
     longDescription: `Our team implemented GPT-2 from scratch and fine-tuned it for sentiment analysis, paraphrase detection and sonnet generation. We tested two extensions: SMART, an adversarial smoothness regularizer meant to reduce overfitting during fine-tuning, and LoRA, which trains small low-rank adapters instead of the full model. Our best paraphrase model reached 89.1% dev accuracy. Our main finding was that careful training procedure and correct implementation mattered as much as the extensions themselves.`,
     context: 'Stanford CS 224N (NLP with Deep Learning), Winter 2026. Poster presented March 16, 2026.',

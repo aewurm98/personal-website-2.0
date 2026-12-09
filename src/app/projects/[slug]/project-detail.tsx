@@ -2,7 +2,6 @@
 
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import Link from 'next/link';
 import { ArrowLeft, ExternalLink, Github, Calendar, FileText } from 'lucide-react';
 import type { Project } from '@/types';
 import { projectDateLabel } from '@/lib/utils';
@@ -26,10 +25,11 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <Link href={`/projects#${project.slug}`} className="project-detail-link-item" style={{ display: 'inline-flex', marginBottom: '1rem' }}>
+            {/* Full page load so the home page's projects section can open the right filter and scroll to this card */}
+            <a href={`/#${project.slug}`} className="project-detail-link-item" style={{ display: 'inline-flex', marginBottom: '1rem' }}>
               <ArrowLeft className="project-detail-link-icon" />
-              <span>All projects</span>
-            </Link>
+              <span>Back to projects</span>
+            </a>
 
             {project.status === 'in-progress' && (
               <div className="project-status-banner">
@@ -72,15 +72,10 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
               <Image
                 src={project.image}
                 alt={project.title}
-                width={800}
-                height={400}
-                style={{
-                  width: '100%',
-                  height: 'auto',
-                  minHeight: '16rem',
-                  maxHeight: '20rem',
-                  objectFit: 'cover'
-                }}
+                width={1280}
+                height={720}
+                priority
+                style={{ width: '100%', height: 'auto', display: 'block' }}
               />
             </div>
             )}
@@ -124,6 +119,41 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
                     </li>
                   ))}
                 </ul>
+              </div>
+            )}
+
+            {/* Walkthrough */}
+            {project.walkthrough && (
+              <div className="project-detail-section">
+                <h2>{project.walkthrough.title}</h2>
+                <ol className="project-walkthrough">
+                  {project.walkthrough.steps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              </div>
+            )}
+
+            {/* Gallery */}
+            {project.gallery && project.gallery.length > 0 && (
+              <div className="project-detail-section">
+                <h2>Screenshots</h2>
+                <div className="project-gallery">
+                  {project.gallery.map((item) => (
+                    <figure key={item.src}>
+                      <a href={item.src} target="_blank" rel="noopener noreferrer">
+                        <Image
+                          src={item.src}
+                          alt={item.caption}
+                          width={1600}
+                          height={900}
+                          style={{ width: '100%', height: 'auto', display: 'block' }}
+                        />
+                      </a>
+                      <figcaption>{item.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
               </div>
             )}
 

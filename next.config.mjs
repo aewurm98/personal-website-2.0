@@ -1,5 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Projects live in one section on the home page. Browsers keep the #fragment across a redirect,
+  // so CV links like /projects#steward land on /#steward, where the section opens that card.
+  async redirects() {
+    return [{ source: '/projects', destination: '/', permanent: false }];
+  },
   async headers() {
     return [
       {

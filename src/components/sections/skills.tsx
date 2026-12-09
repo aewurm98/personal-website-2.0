@@ -46,7 +46,7 @@ export default function Skills() {
       <div className="container">
         <div className="section-title">Technical Skills</div>
         <div className="section-subtitle">
-          From building and evaluating agents to the business side of shipping them
+          The tools I use most
         </div>
 
         <motion.div

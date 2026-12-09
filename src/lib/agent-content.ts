@@ -97,7 +97,7 @@ export function llmsTxt(): string {
     '## Pages',
     '',
     `- [Home](${siteConfig.url}): about, experience, skills and contact`,
-    `- [All projects](${siteConfig.url}/projects): every project, each anchored by its slug`,
+    `- [Projects](${siteConfig.url}/#projects): every project, each anchored by its slug (/#steward, /#aera, ...)`,
     '',
     '## Optional',
     '',
