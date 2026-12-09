@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: url },
   openGraph: { title, description, url, type: 'website' },
-  twitter: { card: 'summary', title, description },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
 export default function ProjectsPage() {
@@ -28,6 +28,10 @@ export default function ProjectsPage() {
             <ProjectCard key={project.id} project={project} anchor />
           ))}
         </div>
+        <p className="agent-note">
+          This portfolio is also readable by AI agents: see <a href="/llms.txt">llms.txt</a> or connect an
+          MCP client to <code>{`${siteConfig.url}/api/mcp`}</code>.
+        </p>
       </div>
     </section>
   );

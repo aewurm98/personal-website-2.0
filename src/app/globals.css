@@ -2113,3 +2113,226 @@ footer {
   outline: 3px solid #2563eb;
   outline-offset: 3px;
 }
+
+/* Steward spending-rules simulator */
+.sim {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  background: white;
+  padding: 1.5rem;
+}
+
+.sim-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 0.5rem;
+}
+
+.sim-header p {
+  color: #374151;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.sim-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .sim-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sim-allowed {
+    grid-column: 1 / -1;
+  }
+}
+
+.sim-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #374151;
+  font-size: 0.9375rem;
+}
+
+.sim-slider input {
+  width: 100%;
+  accent-color: #2563eb;
+}
+
+.sim-allowed {
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.sim-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.sim-actions .btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.sim-actions .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sim-actions .btn:focus-visible,
+.sim-slider input:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.sim-clock {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111827;
+  background: #f3f4f6;
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  margin-right: 0.25rem;
+}
+
+.sim-log {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sim-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.sim-time {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875rem;
+  color: #4b5563;
+  padding-top: 0.125rem;
+  flex-shrink: 0;
+}
+
+.sim-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.sim-label {
+  color: #111827;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.sim-merchant {
+  color: #4b5563;
+  font-weight: 400;
+}
+
+.sim-amount {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #111827;
+}
+
+.sim-reason {
+  font-size: 0.875rem;
+  color: #374151;
+  line-height: 1.5;
+  margin-top: 0.25rem;
+}
+
+.sim-badge {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.sim-badge-auto { background: #d1fae5; color: #065f46; }
+.sim-badge-ask { background: #fef3c7; color: #92400e; }
+.sim-badge-block { background: #fee2e2; color: #991b1b; }
+
+.sim-empty {
+  color: #4b5563;
+  font-size: 0.9375rem;
+  padding: 0.75rem;
+  border: 1px dashed #d1d5db;
+  border-radius: 0.375rem;
+}
+
+.sim-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+@media (min-width: 640px) {
+  .sim-summary {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.sim-summary div {
+  background: #f9fafb;
+  border-radius: 0.375rem;
+  padding: 0.75rem;
+}
+
+.sim-summary dt {
+  font-size: 0.75rem;
+  color: #4b5563;
+}
+
+.sim-summary dd {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.sim-note {
+  font-size: 0.8125rem;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+/* Agent-readable note on /projects */
+.agent-note {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #4b5563;
+}
+
+.agent-note a {
+  color: #1d4ed8;
+}
+
+.agent-note code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: #f3f4f6;
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+}

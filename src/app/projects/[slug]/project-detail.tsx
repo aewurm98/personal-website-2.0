@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowLeft, ExternalLink, Github, Calendar, FileText } from 'lucide-react';
 import type { Project } from '@/types';
 import { projectDateLabel } from '@/lib/utils';
+import SpendingGateSim from '@/components/ui/spending-gate-sim';
 
 interface ProjectDetailProps {
   project: Project;
@@ -130,6 +131,9 @@ export default function ProjectDetail({ project }: ProjectDetailProps) {
                 </ul>
               </div>
             )}
+
+            {/* Interactive simulation (Steward only) */}
+            {project.slug === 'steward' && <SpendingGateSim />}
 
             {/* Features */}
             {project.features && project.features.length > 0 && (

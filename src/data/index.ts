@@ -207,6 +207,36 @@ export const internships: Experience[] = [
 
 export const experiences: Experience[] = [
   {
+    id: 'gsb-research',
+    company: 'Stanford Graduate School of Business',
+    companyUrl: 'https://www.gsb.stanford.edu',
+    position: 'Graduate Student Researcher (Advisor: Prof. Kostas Bimpikis)',
+    location: 'Stanford, CA',
+    startDate: 'April 2026',
+    endDate: 'December 2026',
+    current: false,
+    description: [
+      'Studied infrastructure to observe, evaluate & manage AI agents through 25 interviews with builders, enterprise buyers & investors'
+    ],
+    technologies: ['AI Agents', 'Agent Evaluation', 'Interview Research']
+  },
+  {
+    id: 'aws',
+    company: 'Amazon Web Services',
+    companyUrl: 'https://aws.amazon.com',
+    position: 'Senior Product Manager - Technical, External Services (MBA Intern)',
+    location: 'Seattle, WA',
+    startDate: 'June 2026',
+    endDate: 'September 2026',
+    current: false,
+    description: [
+      "Built observability tools & eval framework for AWS MCP; analyzed customers' agent traces to ship skills for S3 development",
+      'Built the contribution process & internal benchmarks used to approve new AWS MCP skills, plus eval tasks for storage & analytics use cases',
+      'Synthesized enterprise customer feedback; built Databricks to AWS migration agents; investigated adoption of S3 Tables & S3 Vectors'
+    ],
+    technologies: ['Python', 'MLflow', 'Promptfoo', 'MCP', 'Agent Skills']
+  },
+  {
     id: '1',
     company: 'Serent Capital',
     companyUrl: 'https://serentcapital.com',

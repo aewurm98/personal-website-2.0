@@ -11,11 +11,8 @@ const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  ...generateMetaTags(
-    siteConfig.title,
-    siteConfig.description,
-    `${siteConfig.url}/images/og-image.jpg`
-  ),
+  // Share images come from the opengraph-image.tsx file convention.
+  ...generateMetaTags(siteConfig.title, siteConfig.description),
   authors: [{ name: siteConfig.author }],
   keywords: [
     'Computer Science',
@@ -40,9 +37,6 @@ export const metadata: Metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
-  },
-  verification: {
-    google: 'your-google-verification-code',
   },
 };
 
