@@ -103,3 +103,29 @@ export function generateMetaTags(title: string, description: string, image?: str
     },
   };
 }
+
+/**
+ * Sort projects: those with an explicit `order` first (ascending),
+ * then the rest by date, newest first.
+ */
+export function sortProjects<T extends { order?: number; date: string }>(list: readonly T[]): T[] {
+  return [...list].sort((a, b) => {
+    const ao = a.order ?? Number.POSITIVE_INFINITY;
+    const bo = b.order ?? Number.POSITIVE_INFINITY;
+    if (ao !== bo) return ao < bo ? -1 : 1;
+    return new Date(b.date).getTime() - new Date(a.date).getTime();
+  });
+}
+
+/**
+ * Human-readable date for a project: its label if set, otherwise the formatted date.
+ */
+export function projectDateLabel(
+  project: { date: string; dateLabel?: string },
+  month: 'short' | 'long' = 'short'
+): string {
+  return (
+    project.dateLabel ??
+    new Date(project.date).toLocaleDateString('en-US', { year: 'numeric', month })
+  );
+}

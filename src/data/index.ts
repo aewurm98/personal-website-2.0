@@ -551,5 +551,88 @@ export const projects: Project[] = [
       'Smart medication reminders',
       'Caregiver-shareable patient plans'
     ]
+  },
+  {
+    id: '8',
+    slug: 'steward',
+    title: 'Steward',
+    description: 'A personal agent that books and pays, tested in a simulated world.',
+    longDescription: `Steward is a proactive personal agent that handles errands that cost money, such as booking hotels. It runs inside a simulated world with a fast-forward clock, test merchants with planted traps, and simulated travelers, so it can be evaluated before it touches a real card.`,
+    context: 'Stanford CS 329Z (Engineering AI Agents) and MS&E 203 (Building and Evaluating AI Products), Autumn 2026',
+    teamProject: true,
+    technologies: ['Python', 'LLM tool calling', 'OpenTelemetry', 'LiteAPI', 'Telegram'],
+    category: 'ai',
+    featured: true,
+    date: '2026-09-21',
+    dateLabel: 'Autumn 2026',
+    order: 1,
+    contributions: [
+      'A spending gateway where the model decides what to buy and code decides whether money moves: auto-approve under a limit, ask the user above it, block rule violations, and one-time checkout tokens so the model never sees the card.',
+      'The evaluation harness: scripted and LLM-played simulated users, regression and held-out guard suites, pass^k reliability and bootstrap confidence intervals.',
+      'A monitor that flags price drops, schedule changes and other events the user should know about.',
+      'Result: no charge went through without approval across 168 evaluation runs.'
+    ]
+  },
+  {
+    id: '9',
+    slug: 'aera',
+    title: 'AERA',
+    description: 'A simulated factory where an LLM redesigns the operation.',
+    longDescription: `AERA is a prototype for optimizing manufacturing operations in simulation. It models a production line and a supply chain, then searches for better configurations by comparing classic optimization with an LLM that proposes redesigns between simulated episodes.`,
+    context: 'Stanford CS 323 (The AI Awakening), Spring 2026',
+    teamProject: true,
+    technologies: ['Python', 'DEAP', 'LangGraph', 'Claude API', 'React'],
+    category: 'ai',
+    featured: true,
+    date: '2026-03-30',
+    dateLabel: 'Spring 2026',
+    order: 2,
+    contributions: [
+      'Discrete-time simulations of a six-machine production line (breakdowns, rejects, stochastic and rush orders, penalties) and of a supply-chain network.',
+      'An optimization loop comparing rule-based search, a genetic algorithm and an LLM meta-optimizer, orchestrated with LangGraph.',
+      'A React interface to run and compare designs.',
+      'The team named simulation fidelity, whether results transfer to a real plant, as the key open problem. That question is what I want to study next.'
+    ]
+  },
+  {
+    id: '10',
+    slug: 'aws-s3-skill',
+    // TODO(before merge): title should be the skill name; add description,
+    // longDescription, the contribution bullet, and githubUrl.
+    title: 'Agent skills for Amazon S3 development',
+    description: '',
+    longDescription: '',
+    context: 'Amazon Web Services, S3 & Data Analytics, Summer 2026',
+    technologies: ['Python', 'MLflow', 'Promptfoo'],
+    category: 'ai',
+    featured: true,
+    date: '2026-06-15',
+    dateLabel: 'Summer 2026',
+    order: 3,
+    contributions: [
+      'An evaluation process and internal benchmarks used to approve new skills, plus eval tasks covering storage and data analytics use cases.',
+      "A trace visualization tool for studying how customers' AI coding agents use the skills library."
+    ]
+  },
+  {
+    id: '11',
+    slug: 'cs224n',
+    title: 'Robust fine-tuning of GPT-2 with SMART regularization and LoRA',
+    description: 'Sentiment classification, paraphrase detection and sonnet generation with GPT-2.',
+    longDescription: `We built GPT-2 components and fine-tuned the model for sentiment classification, paraphrase detection and sonnet generation, testing whether adversarial smoothness regularization (SMART) and low-rank adaptation (LoRA) make fine-tuning more robust and efficient.`,
+    context: 'Stanford CS 224N (NLP with Deep Learning), Winter 2026. Poster presented March 16, 2026.',
+    teamProject: true,
+    technologies: ['Python', 'PyTorch', 'Hugging Face'],
+    category: 'ai',
+    featured: true,
+    date: '2026-01-05',
+    dateLabel: 'Winter 2026',
+    order: 4,
+    contributions: [
+      'Diagnosed why SMART at first collapsed paraphrase accuracy: two defaults designed for BERT did not carry over to GPT-2.',
+      "Fixed the implementation and ran the LoRA plus SMART search, reaching 87.5% paraphrase accuracy while training under 1% of the model's parameters (full fine-tuning: 89.1%)."
+    ]
+    // TODO(when PDF is added at public/files/cs224n-poster.pdf):
+    // links: [{ label: 'Poster (PDF)', url: '/files/cs224n-poster.pdf' }]
   }
 ];

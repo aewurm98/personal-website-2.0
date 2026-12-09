@@ -2012,3 +2012,104 @@ footer {
   margin-bottom: 1rem;
 }
 
+
+/* Project cards: badges row, image fallback, team tag, context line */
+.project-badges {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-image-fallback {
+  padding: 2.5rem 1.5rem 1rem;
+  text-align: center;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: #374151;
+}
+
+.project-team {
+  background: #374151;
+  color: white;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  width: fit-content;
+  white-space: nowrap;
+}
+
+.project-context {
+  font-size: 0.8125rem;
+  color: #4b5563;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.projects-view-all {
+  display: flex;
+  justify-content: center;
+}
+
+/* Project detail: context line, tag, "What I built" list */
+.project-detail-context {
+  margin-top: 0.75rem;
+  color: #374151;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.project-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.project-detail-contributions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.project-detail-contributions li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: #374151;
+  line-height: 1.6;
+}
+
+.project-detail-contributions .project-detail-feature-dot {
+  margin-top: 0.6rem;
+}
+
+/* /projects index page */
+.projects-page {
+  padding-top: 7rem;
+}
+
+.projects-page .section-title {
+  margin-bottom: 3rem;
+}
+
+/* Whole-card links: keep body text styling, show a clear keyboard focus ring */
+.project-card {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-card:focus-visible,
+.project-detail-link-item:focus-visible,
+.projects-view-all .btn:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}

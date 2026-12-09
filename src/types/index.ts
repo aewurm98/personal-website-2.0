@@ -4,15 +4,34 @@ export interface Project {
   title: string;
   description: string;
   longDescription: string;
-  image: string;
+  /** Optional: cards without an image show the title in the image area */
+  image?: string;
   technologies: string[];
   category: 'web' | 'mobile' | 'ai' | 'data' | 'other';
   githubUrl?: string;
   liveUrl?: string;
   featured: boolean;
+  /** Used for sorting; shown only when dateLabel is absent */
   date: string;
+  /** Display label that replaces the formatted date, e.g. "Autumn 2026" */
+  dateLabel?: string;
   status?: 'completed' | 'in-progress' | 'planned';
   features?: string[];
+  /** Course or organization and term, shown under the title */
+  context?: string;
+  /** Shows a "Team course project" tag */
+  teamProject?: boolean;
+  /** Rendered as a "What I built" list on the detail page */
+  contributions?: string[];
+  /** Additional labeled links (demo video, poster PDF, ...) */
+  links?: ProjectLink[];
+  /** Explicit sort position; projects with an order come first, ascending */
+  order?: number;
+}
+
+export interface ProjectLink {
+  label: string;
+  url: string;
 }
 
 export interface Experience {
